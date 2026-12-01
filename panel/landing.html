@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>SkipUpdate · Change your app without an app update</title>
+  <meta name="description" content="Texts and translations, colors, sizes, images, flags and numbers for iOS, Android, Flutter, React Native and the web. Change them in a panel, and apps get them without an app update. Plurals, placeholders and every common translation format. Free and open source: host it yourself.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/landing.css">
+  <script type="module" src="/landing.js"></script>
+  <script type="module" src="/landing-demo.js"></script>
+</head>
+<body class="landing">
+  <header class="l-nav">
+    <div class="l-nav-inner">
+      <a class="brand" href="/"><span class="logo">SU</span><span class="brand-name">SkipUpdate</span></a>
+      <nav class="l-links" aria-label="Sections">
+        <a href="#features">Features</a>
+        <a href="#languages">Translations</a>
+        <a href="#how">How it works</a>
+        <a href="#host">Host it yourself</a>
+      </nav>
+      <div class="l-nav-actions">
+        <button type="button" class="icon-button" id="theme" title="Light or dark" aria-label="Switch between light and dark">
+          <svg class="icon only-light" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          <svg class="icon only-dark" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M12 2v2 M12 20v2 M4.93 4.93l1.41 1.41 M17.66 17.66l1.41 1.41 M2 12h2 M20 12h2 M4.93 19.07l1.41-1.41 M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+        <a class="button subtle" href="/app#/login" id="sign-in">Sign in</a>
+        <a class="button primary" href="#try" id="nav-try">Try the demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="l-hero">
+      <p class="l-eyebrow">Free and open source · iOS, Android, Flutter, React Native and the web</p>
+      <h1>Change your app without an app&nbsp;update</h1>
+      <p class="l-lead">Texts and translations, colors, sizes, images, flags and numbers. Change them in one small panel, publish, and your apps have them the next time they open.</p>
+      <div class="l-cta">
+        <a class="button primary big" href="#try">Try the demo</a>
+        <a class="button big" href="#host">Host it yourself</a>
+      </div>
+      <p class="l-note">No email needed for the demo. Host it on your own Cloudflare account for $0 to $5 a month.</p>
+
+      <!-- A small working copy of the panel and an app: landing-demo.js. Nothing in it reaches the server. -->
+      <div class="l-live" id="live">
+        <div class="l-live-bar">
+          <div class="l-live-title"><span class="logo small-logo" aria-hidden="true">SU</span><strong>Shop</strong><span class="muted">· Keys</span></div>
+          <div class="l-live-langs">
+            <span class="muted small">Phone</span>
+            <div class="segmented small" role="group" aria-label="The phone's language" id="live-langs">
+              <button type="button" class="on" data-lang="en" aria-pressed="true">English</button>
+              <button type="button" data-lang="de" aria-pressed="false" lang="de">Deutsch</button>
+              <button type="button" data-lang="ru" aria-pressed="false" lang="ru">Русский</button>
+            </div>
+            <select class="l-country" id="live-country" aria-label="The phone's country">
+              <option value="US">United States</option>
+              <option value="DE">Germany</option>
+              <option value="RU">Russia</option>
+            </select>
+          </div>
+          <div class="l-live-publish">
+            <span class="pill live" id="live-release">Live · release 12</span>
+            <button type="button" class="primary" id="live-publish" disabled><span id="live-publish-label">Publish</span><span class="badge" id="live-changes" hidden>0</span></button>
+          </div>
+        </div>
+        <div class="l-live-body">
+          <div class="l-live-texts">
+            <table class="l-live-table">
+              <thead id="live-head">
+                <tr>
+                  <th scope="col" class="l-key-col">Key</th>
+                  <th scope="col" data-lang="en" class="active">English <span class="l-main">main</span> <span class="l-progress">100%</span></th>
+                  <th scope="col" data-lang="de"><span lang="de">Deutsch</span> <span class="l-progress">100%</span></th>
+                  <th scope="col" data-lang="ru"><span lang="ru">Русский</span> <span class="l-progress">100%</span></th>
+                </tr>
+              </thead>
+              <tbody id="live-rows"></tbody>
+            </table>
+            <div class="l-live-try">
+              <p class="l-live-hint" id="live-hint" aria-live="polite">Change anything, then press Publish.</p>
+              <ul class="l-live-ideas" aria-label="Things to try">
+                <li>Switch the phone to <span lang="ru">Русский</span> and press +: one word, three plural forms.</li>
+                <li>Put the phone in Germany: the <code>MAX_ITEMS</code> rule gives it at most 3.</li>
+                <li>Turn <code>SHOW_PROMO</code> off, or give <code>PRIMARY</code> a new color, then publish.</li>
+                <li>Take <code>{name}</code> out of a translation: you get a warning, like in the panel.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="l-phone" role="group" aria-label="The sample Shop app on a phone">
+            <div class="l-phone-screen" id="phone" lang="en">
+              <div class="l-phone-status" aria-hidden="true">
+                <span>9:41</span>
+                <svg viewBox="0 0 34 12" width="34" height="12"><path d="M1 9h2v2H1zM5 7h2v4H5zM9 5h2v6H9zM13 3h2v8h-2z" fill="currentColor"/><rect x="19.5" y="1.5" width="12" height="9" rx="2.5" fill="none" stroke="currentColor" opacity="0.55"/><rect x="21" y="3" width="7.5" height="6" rx="1.2" fill="currentColor"/><path d="M33 4.5v3" stroke="currentColor" stroke-linecap="round" opacity="0.55"/></svg>
+              </div>
+              <div class="l-phone-top">
+                <strong>Shop</strong>
+                <span class="l-phone-cart" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" width="20" height="20"><path d="M6 6h15l-1.6 8.4a2 2 0 0 1-2 1.6H9.2a2 2 0 0 1-2-1.7L5.4 3.9A1 1 0 0 0 4.4 3H2M9 21a1 1 0 1 0 0-.01M18 21a1 1 0 1 0 0-.01"/></svg>
+                  <b id="phone-badge">4</b>
+                </span>
+              </div>
+              <p class="l-phone-title" data-key="WELCOME">Hi Sam!</p>
+              <div class="l-phone-promo" id="phone-promo">
+                <svg class="icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4.5l3.5 3.5V16h-8M6 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01"/></svg>
+                <span data-key="PROMO_TEXT">Free shipping today</span>
+              </div>
+              <div class="l-phone-banner" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="44" height="44"><path d="M5 8h14l-1.2 12.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9zM9 10V7a3 3 0 0 1 6 0v3" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="l-phone-cartline">
+                <span data-key="CART_COUNT">4 items</span>
+                <span class="l-stepper">
+                  <button type="button" id="phone-less" aria-label="One item less">−</button>
+                  <output id="phone-count" aria-label="Items in the cart">4</output>
+                  <button type="button" id="phone-more" aria-label="One item more">+</button>
+                </span>
+              </div>
+              <div class="l-phone-cta" id="phone-cta" data-key="CHECKOUT_BUTTON">Checkout</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="l-section l-problems" aria-label="What it's for">
+      <article class="l-card">
+        <span class="type-icon" data-type="text"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg></span>
+        <h3>Fix a typo in your live app in 10 seconds.</h3>
+        <p>Change the text and press Publish. No build, no store review, no waiting for people to update.</p>
+      </article>
+      <article class="l-card">
+        <span class="type-icon" data-type="bool"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 7h8a5 5 0 0 1 0 10H8A5 5 0 0 1 8 7zM16 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5"/></svg></span>
+        <h3>A feature broke? Turn it off.</h3>
+        <p>A flag switches it off for everyone, right away. Turn it back on when the fix is out.</p>
+      </article>
+      <article class="l-card">
+        <span class="type-icon" data-type="scale"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg></span>
+        <h3>Old app versions get their own values.</h3>
+        <p>Rules by app version, build, platform, country, or a share of users. The most specific rule wins.</p>
+      </article>
+      <article class="l-card">
+        <span class="type-icon" data-type="url"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3.5 9h17M3.5 15h17M12 3c2.3 2.4 3.4 5.4 3.4 9s-1.1 6.6-3.4 9c-2.3-2.4-3.4-5.4-3.4-9S9.7 5.4 12 3z"/></svg></span>
+        <h3>New translations, no new release.</h3>
+        <p>Plurals and placeholders, and import and export in every common format, from Excel to String Catalogs.</p>
+      </article>
+    </section>
+
+    <section class="l-section" id="features">
+      <div class="l-head">
+        <h2>All of this in one small tool.</h2>
+        <p>Not a big platform to learn: one panel, one SDK per platform, and typed code for your project. Apps always have built-in values, so they work offline and on the very first launch.</p>
+      </div>
+      <div class="l-features">
+        <div class="l-feature"><span class="type-icon" data-type="text"><svg class="icon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 4.5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9.5L6 20v-3.5H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1zM9 14l3-7 3 7M10.1 11.6h3.8"/></svg></span><div><h3>Texts</h3><p>Plurals and <code>{placeholders}</code>, in every language.</p></div></div>
+        <div class="l-feature"><span class="type-icon" data-type="color"><svg class="icon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-1.2-1-1.5-1-2.5s.8-1.5 2-1.5H17a4 4 0 0 0 4-4c0-4.4-4-8.5-9-8.5zM7.5 11h.01M10 7.5h.01M15 7.5h.01"/></svg></span><div><h3>Colors and sizes</h3><p>Light and dark colors, points, fill or wrap.</p></div></div>
+        <div class="l-feature"><span class="type-icon" data-type="image"><svg class="icon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 5h16v14H4zM9 10a1.5 1.5 0 1 0 0-.01M20 15l-5-5L5 19"/></svg></span><div><h3>Images</h3><p>Banners and icons, light and dark, cached on the phone.</p></div></div>
+        <div class="l-feature"><span class="type-icon" data-type="bool"><svg class="icon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M8 7h8a5 5 0 0 1 0 10H8A5 5 0 0 1 8 7zM16 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5"/></svg></span><div><h3>Flags and numbers</h3><p>Switches, limits, prices and your own choices.</p></div></div>
+        <div class="l-feature"><span class="type-icon" data-type="size"><svg class="icon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11a3 3 0 1 0 0-6M21 20c0-2.6-1.6-4.8-4-5.6"/></svg></span><div><h3>Rules</h3><p>By platform, version, build, country, or 10% of users first.</p></div></div>
+        <div class="l-feature"><span class="type-icon" data-type="int"><svg class="icon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 4-2 6 2 0 4.5-.5 6-2M9 15l-3-3c1.5-4 5-8 12-9-1 7-5 10.5-9 12zM15 9h.01"/></svg></span><div><h3>Releases</h3><p>Test first, then Live. Roll back in one click.</p></div></div>
+        <div class="l-feature"><span class="type-icon" data-type="string"><svg class="icon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><div><h3>Typed code</h3><p><code>SUString.HOME_TITLE</code> in Swift, Kotlin, Dart and TypeScript.</p></div></div>
+        <div class="l-feature"><span class="type-icon" data-type="color"><svg class="icon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><div><h3>AI tools</h3><p>Claude Code, Cursor and others add and reuse keys as they code. They can't publish.</p></div></div>
+      </div>
+      <div class="l-screens">
+        <figure><img src="/guide/rule.webp" alt="A rule: Germany and Austria, for 50% of users" loading="lazy" width="662" height="748"><figcaption>A rule: Germany and Austria, for half of the users.</figcaption></figure>
+        <figure><img src="/guide/keys.webp" alt="The key list: values, tags and status" loading="lazy" width="1280" height="640"><figcaption>The key list: values, tags and status at a glance.</figcaption></figure>
+        <figure><img src="/guide/compare.webp" alt="Two app versions side by side, with the differences highlighted" loading="lazy" width="1280" height="760"><figcaption>View as app: see exactly what an app version gets.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="l-band" id="languages">
+      <div class="l-section">
+        <div class="l-head">
+          <h2>Extra care for texts and translations</h2>
+          <p>Most of what an app shows is text. So SkipUpdate knows languages, plurals and placeholders, and reads and writes the files your translators work with.</p>
+        </div>
+        <div class="l-lang-grid">
+          <article class="l-card">
+            <span class="type-icon" data-type="url"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3.5 9h17M3.5 15h17M12 3c2.3 2.4 3.4 5.4 3.4 9s-1.1 6.6-3.4 9c-2.3-2.4-3.4-5.4-3.4-9S9.7 5.4 12 3z"/></svg></span>
+            <h3>The right language on every phone</h3>
+            <p>Apps show the first language the person prefers that your app has: <code>pt-BR</code>, then <code>pt</code>, then your main language. Or choose one in the app: <code>SU.language = "de"</code>.</p>
+          </article>
+          <article class="l-card">
+            <span class="type-icon" data-type="text"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M10 6h11M10 12h11M10 18h11M4 4.5l1.5-1V9M3.5 9h3.5M3.5 15.2a1.8 1.8 0 0 1 3.4.8c0 1.3-3.4 2.3-3.4 4h3.6"/></svg></span>
+            <h3>Plurals in every language</h3>
+            <p>English has two forms and Russian has four. The app picks the right one for each number.</p>
+            <p class="l-sample" lang="ru">1 товар · 3 товара · 5 товаров</p>
+          </article>
+          <article class="l-card">
+            <span class="type-icon" data-type="enum"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v4.5A2.5 2.5 0 0 1 2.5 12 2.5 2.5 0 0 1 5 14.5V19a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v4.5a2.5 2.5 0 0 0 2.5 2.5 2.5 2.5 0 0 0-2.5 2.5V19a2 2 0 0 1-2 2h-1"/></svg></span>
+            <h3>Placeholders that don't break</h3>
+            <p>Write <code>{name}</code> once. In iOS and Android files it becomes <code>%1$@</code> and <code>%1$s</code>, and back. The panel warns when a translation is missing one.</p>
+          </article>
+          <article class="l-card">
+            <span class="type-icon" data-type="int"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 14.5l3 3 3-3M12 10.5v7"/></svg></span>
+            <h3>Every file format, both ways</h3>
+            <p>Import shows every change before it's saved. Export one language, or all of them as a .zip in the folders each platform expects.</p>
+            <div class="chips l-formats" aria-label="Formats">
+              <span class="chip">Excel</span><span class="chip">CSV</span><span class="chip">JSON</span><span class="chip">String Catalog</span><span class="chip">.strings</span><span class="chip">.stringsdict</span><span class="chip">strings.xml</span><span class="chip">XLIFF</span><span class="chip">Flutter ARB</span>
+            </div>
+          </article>
+          <article class="l-card">
+            <span class="type-icon" data-type="bool"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 6h18M3 12h11M3 18h7M14 18l2.5 2.5L21 16"/></svg></span>
+            <h3>Translators get only what's missing</h3>
+            <p>See progress and words left per language and per tag. Export what's missing in one language, import the file back, and publish.</p>
+          </article>
+          <article class="l-card">
+            <span class="type-icon" data-type="size"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11a3 3 0 1 0 0-6M21 20c0-2.6-1.6-4.8-4-5.6"/></svg></span>
+            <h3>A rule can change one language</h3>
+            <p>Try a new German wording on 10% of users first, or give Austria its own text. Everyone else keeps theirs.</p>
+          </article>
+          <article class="l-card">
+            <span class="type-icon" data-type="color"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span>
+            <h3>AI adds texts with context</h3>
+            <p>When Claude Code or Cursor writes a new text, it reuses the key that has it, or adds one with a note for your translators on where it's used.</p>
+          </article>
+          <article class="l-card">
+            <span class="type-icon" data-type="string"><svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01"/></svg></span>
+            <h3>Your servers speak it too</h3>
+            <p>Push messages and emails in the person's language, with the right plural.</p>
+            <pre class="l-code small"><code>GET /v1/texts/WELCOME
+  ?language=de&amp;name=Sam
+<span class="c">→</span> <span class="s">"Hallo Sam!"</span></code></pre>
+          </article>
+        </div>
+        <figure class="l-wide">
+          <img src="/guide/translations.webp" alt="The Translations tab: progress per language and a table to translate in" loading="lazy" width="1280" height="820">
+          <figcaption>The Translations tab: progress per language and per tag, and a table to translate in.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="l-section l-how" id="how">
+      <div class="l-head">
+        <h2>How it works</h2>
+      </div>
+      <div class="l-how-grid">
+        <ol class="l-steps">
+          <li><strong>Add keys in the panel.</strong> A text, a color, a flag: whatever your app should be able to change. Texts can also come from your <code>strings.xml</code>, <code>Localizable.strings</code> or String Catalog.</li>
+          <li><strong>Generate typed code.</strong> <code>skipupdate pull</code> writes SU.swift, SU.kt, su.dart or su.ts (web and React Native), with built-in values for offline use.</li>
+          <li><strong>Publish.</strong> To Test for your test builds, then to Live. Apps pick it up on their next check.</li>
+        </ol>
+        <pre class="l-code"><code><span class="c">// iOS: once, when the app starts</span>
+SU.shared.start(<span class="s">"su_live_…"</span>)
+
+<span class="c">// anywhere</span>
+title.text = SUString.HOME_TITLE
+cart.text = SUString.CART_COUNT(count: <span class="n">3</span>) <span class="c">// 3 items, 3 Artikel, 3 товара</span>
+newCheckout.isHidden = !SUBool.NEW_CHECKOUT
+stepper.maximumValue = Double(SUInt.MAX_ITEMS)</code></pre>
+      </div>
+    </section>
+
+    <section class="l-section l-try" id="try">
+      <div class="l-try-copy">
+        <h2>Try the demo</h2>
+        <p>Your own private SkipUpdate, ready in a second. It starts with a sample Shop app in English, German and Russian: change a text or a color, publish, and watch the app change right next to the panel.</p>
+        <ul class="l-checks">
+          <li>Only a username and a password. No email.</li>
+          <li>Real Test and Live keys: connect your own test app.</li>
+          <li>Small limits: 2 apps, 100 keys each, 3 languages. No image uploads: use the sample's images, or a link.</li>
+          <li>Deleted with everything in it after 7 days, or sooner if the demo server gets full. Export everything to keep it.</li>
+        </ul>
+      </div>
+      <div class="l-try-box">
+        <form class="l-signup" id="signup" novalidate>
+          <h3>Make your demo</h3>
+          <label class="field"><span>Username</span>
+            <input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32" placeholder="sam" required>
+          </label>
+          <label class="field"><span>Password</span>
+            <input name="password" type="password" autocomplete="new-password" maxlength="200" placeholder="10 characters or more" required>
+          </label>
+          <div id="turnstile" class="l-turnstile" hidden></div>
+          <p class="error" role="alert" id="signup-error"></p>
+          <button class="primary wide" type="submit">Make my demo</button>
+          <p class="muted small">There's no email, so a forgotten password can't be reset. Already have a demo? <a href="/app#/login">Sign in</a>.</p>
+        </form>
+        <div class="l-signed-in" id="signed-in" hidden>
+          <h3>You have a demo</h3>
+          <p class="muted" id="signed-in-text"></p>
+          <a class="button primary wide" href="/app#/">Open my demo</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="l-section l-host" id="host">
+      <div class="l-head">
+        <h2>Host it yourself</h2>
+        <p>SkipUpdate runs on Cloudflare: Workers, D1 for the database and R2 for images. Cloudflare's free plan allows 100,000 requests a day; bigger apps need the $5-a-month plan.</p>
+      </div>
+      <div class="l-host-grid">
+        <div class="l-card">
+          <h3>With one click</h3>
+          <p>The Deploy to Cloudflare button makes the Worker, the database and the file storage for you, and asks for one secret.</p>
+          <a class="button primary" id="deploy" href="#host" aria-disabled="true">Deploy to Cloudflare</a>
+          <p class="muted small" id="deploy-note">Ready as soon as the code is on GitHub.</p>
+        </div>
+        <div class="l-card">
+          <h3>From a terminal</h3>
+          <pre class="l-code small"><code>cd backend &amp;&amp; npm install
+npx wrangler d1 create skipupdate
+npx wrangler r2 bucket create skipupdate-files
+npx wrangler secret put SECRET
+npm run deploy</code></pre>
+        </div>
+      </div>
+      <p class="l-note">Coming from the demo? Press <strong>Export everything</strong> in it, then <strong>Import apps</strong> on your own server.</p>
+    </section>
+  </main>
+
+  <footer class="l-footer">
+    <div class="l-footer-inner">
+      <span><span class="logo small-logo">SU</span> SkipUpdate · free and open source</span>
+      <span class="muted small">The demo keeps your username, a hash of your password and what you make, for 7 days. No email, no tracking, and no cookies except the one that keeps you signed in.</span>
+    </div>
+  </footer>
+</body>
+</html>

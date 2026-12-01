@@ -1,0 +1,208 @@
+{
+  "schema": 1,
+  "app": "Shop",
+  "environment": "test",
+  "release": 1,
+  "publishedAt": "2026-11-28T10:00:00Z",
+  "languages": [
+    "en",
+    "de",
+    "ru"
+  ],
+  "defaultLanguage": "en",
+  "keys": {
+    "BANNER_SCALE": {
+      "type": "scale",
+      "value": "fill",
+      "description": "How the banner fits",
+      "tags": [
+        "home"
+      ]
+    },
+    "BANNER_WIDTH": {
+      "type": "size",
+      "value": "fill",
+      "description": "Banner width",
+      "tags": [
+        "home"
+      ]
+    },
+    "CARD_BACKGROUND": {
+      "type": "color",
+      "value": {
+        "light": "#F2F4F8",
+        "dark": "#1C1F26"
+      },
+      "description": "Card background",
+      "tags": [
+        "theme"
+      ]
+    },
+    "CARD_PADDING": {
+      "type": "size",
+      "value": 16,
+      "description": "Padding inside cards",
+      "tags": [
+        "theme"
+      ]
+    },
+    "CART_COUNT": {
+      "type": "text",
+      "plural": true,
+      "value": {
+        "en": {
+          "one": "{count} item",
+          "other": "{count} items"
+        },
+        "de": {
+          "one": "{count} Artikel",
+          "other": "{count} Artikel"
+        },
+        "ru": {
+          "one": "{count} товар",
+          "few": "{count} товара",
+          "many": "{count} товаров",
+          "other": "{count} товара"
+        }
+      },
+      "description": "Number of items in the cart",
+      "tags": [
+        "cart"
+      ]
+    },
+    "CHECKOUT_BUTTON": {
+      "type": "text",
+      "value": {
+        "en": "Checkout",
+        "de": "Zur Kasse",
+        "ru": "Оформить заказ"
+      },
+      "description": "Main checkout button",
+      "tags": [
+        "cart"
+      ]
+    },
+    "CHECKOUT_STYLE": {
+      "type": "enum",
+      "options": [
+        "classic",
+        "compact",
+        "bold"
+      ],
+      "value": "classic",
+      "description": "Look of the checkout button",
+      "tags": [
+        "cart"
+      ]
+    },
+    "HOME_BANNER": {
+      "type": "image",
+      "value": {
+        "light": "3cd135f2b55b2af7767b469ac1696d918bf92c80552c9fbe2097a66ab1fd2c90.png",
+        "dark": "6f4b645a41a1a099fb7f69ea15361b3999ffdfc0e02495c843f2760131a0a5c1.png"
+      },
+      "description": "Banner on the home screen",
+      "tags": [
+        "home"
+      ]
+    },
+    "HOME_TITLE": {
+      "type": "text",
+      "value": {
+        "en": "Welcome",
+        "de": "Willkommen",
+        "ru": "Добро пожаловать"
+      },
+      "description": "Title on the home screen",
+      "tags": [
+        "home"
+      ]
+    },
+    "MAX_ITEMS": {
+      "type": "int",
+      "value": 5,
+      "description": "Most items allowed in the cart",
+      "tags": [
+        "cart"
+      ]
+    },
+    "NEW_CHECKOUT": {
+      "type": "bool",
+      "value": false,
+      "description": "Show the new checkout",
+      "tags": [
+        "cart",
+        "flags"
+      ]
+    },
+    "OLD_PROMO": {
+      "type": "string",
+      "deprecated": true,
+      "value": "Old promo",
+      "description": "Replaced by PROMO_TEXT",
+      "tags": [
+        "promo"
+      ]
+    },
+    "PRICE_FACTOR": {
+      "type": "float",
+      "value": 1.0,
+      "description": "Multiplies every price",
+      "tags": [
+        "cart"
+      ]
+    },
+    "PRIMARY": {
+      "type": "color",
+      "value": {
+        "light": "#0A66FF",
+        "dark": "#4C8DFF"
+      },
+      "description": "Brand color",
+      "tags": [
+        "theme"
+      ]
+    },
+    "PROMO_TEXT": {
+      "type": "text",
+      "apply": "next_launch",
+      "value": {
+        "en": "Free shipping today",
+        "de": "Heute versandkostenfrei",
+        "ru": "Бесплатная доставка сегодня"
+      },
+      "description": "Promo line. Changes apply on the next launch",
+      "tags": [
+        "promo"
+      ]
+    },
+    "SUPPORT_EMAIL": {
+      "type": "string",
+      "value": "help@example.com",
+      "description": "Support address",
+      "tags": [
+        "support"
+      ]
+    },
+    "TERMS_URL": {
+      "type": "url",
+      "value": "https://example.com/terms",
+      "description": "Terms page",
+      "tags": [
+        "support"
+      ]
+    },
+    "WELCOME": {
+      "type": "text",
+      "value": {
+        "en": "Hi {name}!",
+        "de": "Hallo {name}!",
+        "ru": "Привет, {name}!"
+      },
+      "description": "Greeting with the user's name",
+      "tags": [
+        "home"
+      ]
+    }
+  }
+}

@@ -1,0 +1,44 @@
+# Never upload: secrets and this computer's settings
+.claude/
+**/.dev.vars
+**/local.properties
+.env
+.env.*
+*.keystore
+*.jks
+*.p12
+*.pem
+*.gpg
+
+# Installs and build output
+node_modules/
+dist/
+build/
+.gradle/
+.kotlin/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.expo/
+.wrangler/
+*.tsbuildinfo
+*.log
+
+# A library doesn't pin its dependencies (the sample apps do)
+sdk-flutter/pubspec.lock
+
+# Copies made by scripts: backend/scripts/copy-files.mjs (npm run dev, deploy) and sdk-web's prepack (the CLI)
+panel/cli/
+panel/preview/
+sdk-web/bin/
+
+# Computers and editors
+.DS_Store
+.idea/
+*.iml
+.vscode/
