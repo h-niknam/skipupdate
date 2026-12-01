@@ -1,0 +1,16 @@
+{
+  // Type-checks the CLI's generated spec/generated/su.ts, unchanged, against dist/skipupdate.d.ts.
+  // No DOM lib on purpose: the SDK's types must not need it.
+  "compilerOptions": {
+    "noEmit": true,
+    "strict": true,
+    "target": "ES2020",
+    "module": "ES2020",
+    "moduleResolution": "bundler",
+    "verbatimModuleSyntax": true,
+    "lib": ["ES2020"],
+    "types": [],
+    "paths": { "skipupdate": ["../dist/skipupdate.d.ts"] }
+  },
+  "files": ["../../spec/generated/su.ts"]
+}

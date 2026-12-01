@@ -1,0 +1,8 @@
+{
+  "name": "skipupdate-cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": { "skipupdate": "skipupdate.mjs" },
+  "scripts": { "test": "node --test test/*.test.mjs" }
+}

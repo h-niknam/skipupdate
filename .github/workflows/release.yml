@@ -1,0 +1,121 @@
+# Publishes every SDK when a version tag is pushed: git tag v0.2.0 && git push origin v0.2.0
+# The Swift package needs nothing: Swift Package Manager reads the tag itself. Setup once: RELEASING.md.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  versions:
+    name: Versions match the tag
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/version.mjs --check "${GITHUB_REF_NAME#v}"
+
+  npm:
+    name: npm (skipupdate, skipupdate-react-native)
+    needs: versions
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing: no token to keep
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@latest # trusted publishing needs npm 11.5 or newer
+      - name: skipupdate (web SDK and the CLI)
+        working-directory: sdk-web
+        run: ../scripts/publish-npm.sh
+      - name: skipupdate-react-native
+        working-directory: sdk-react-native
+        run: ../scripts/publish-npm.sh
+
+  pub-dev:
+    name: pub.dev (skipupdate)
+    needs: versions
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # pub.dev automated publishing: no token to keep
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1 # signs in to pub.dev with this job's GitHub identity
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Test and publish
+        working-directory: sdk-flutter
+        run: |
+          # Already there (the first release goes by hand, see RELEASING.md): nothing to do.
+          if curl -sf https://pub.dev/api/packages/skipupdate | grep -q "\"version\":\"${GITHUB_REF_NAME#v}\""; then
+            echo "skipupdate ${GITHUB_REF_NAME#v} is already on pub.dev."
+          else
+            flutter pub get && flutter test && flutter pub publish --force
+          fi
+
+  maven-central:
+    name: Maven Central (com.skipupdate:skipupdate-android)
+    needs: versions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Already on Maven Central?
+        id: existing
+        run: |
+          # The .pom file, not its folder: Maven Central's folder pages show a new version later than its files.
+          v="${GITHUB_REF_NAME#v}"
+          if curl -sfI "https://repo1.maven.org/maven2/com/skipupdate/skipupdate-android/$v/skipupdate-android-$v.pom" > /dev/null; then
+            echo "skipupdate-android ${GITHUB_REF_NAME#v} is already on Maven Central."; echo "found=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Test, build and sign
+        if: steps.existing.outputs.found != 'true'
+        working-directory: sdk-android
+        env:
+          SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: ./gradlew :skipupdate:testDebugUnitTest :skipupdate:publishReleasePublicationToBundleRepository
+      - name: Upload to the Central Portal
+        if: steps.existing.outputs.found != 'true'
+        working-directory: sdk-android/skipupdate/build/central-bundle
+        env:
+          MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+        run: |
+          # Maven Central refuses unsigned files: stop here rather than upload a bundle it would reject.
+          test -n "$(find . -name '*.aar.asc')" || { echo "No signatures: set the SIGNING_KEY and SIGNING_PASSWORD secrets."; exit 1; }
+          zip -qr ../central-bundle.zip . -x '*maven-metadata*'
+          token=$(printf '%s:%s' "$MAVEN_CENTRAL_USERNAME" "$MAVEN_CENTRAL_PASSWORD" | base64 -w0)
+          curl --fail-with-body -sS -X POST -H "Authorization: Bearer $token" -F "bundle=@../central-bundle.zip" \
+            "https://central.sonatype.com/api/v1/publisher/upload?publishingType=AUTOMATIC&name=skipupdate-android-${GITHUB_REF_NAME#v}"
+
+  github-release:
+    name: GitHub release
+    needs: [npm, pub-dev, maven-central]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Release notes from CHANGELOG.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="## $version" '$0 == v {on = 1; next} /^## / {on = 0} on' CHANGELOG.md > notes.md
+          gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "SkipUpdate $version" --notes-file notes.md
