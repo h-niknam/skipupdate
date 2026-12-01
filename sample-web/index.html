@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop · SkipUpdate sample</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- The generated su.js imports the bare specifier "skipupdate": point it at the SDK build. -->
+  <script type="importmap">
+    { "imports": { "skipupdate": "../sdk-web/dist/skipupdate.js" } }
+  </script>
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">Shop</span>
+    <span class="meta">Release <b id="release">0</b> · <span id="environment">–</span> · <span id="source">bundled defaults</span></span>
+  </header>
+
+  <main>
+    <p id="notice" class="notice" hidden>
+      No <code>?key=</code> in the URL, so this shows the bundled defaults. Add
+      <code>?key=http://su_test_…@localhost:8793</code> to load the published values.
+    </p>
+
+    <section class="hero">
+      <h1 data-key="HOME_TITLE"></h1>
+      <p class="welcome" data-key="WELCOME"></p>
+    </section>
+
+    <div class="banner-frame">
+      <img data-key="HOME_BANNER" alt="Banner" hidden>
+    </div>
+
+    <p class="promo" data-key="PROMO_TEXT"></p>
+
+    <section class="card" aria-labelledby="cart-title">
+      <div class="card-head">
+        <h2 id="cart-title">Cart</h2>
+        <span class="badge" data-key="NEW_CHECKOUT" hidden>New checkout</span>
+      </div>
+      <div class="cart-row">
+        <button id="minus" class="round" type="button" aria-label="Remove one item">−</button>
+        <span class="count" data-key="CART_COUNT" aria-live="polite"></span>
+        <button id="plus" class="round" type="button" aria-label="Add one item">+</button>
+      </div>
+      <p class="muted">At most <span data-key="MAX_ITEMS"></span> items</p>
+      <p class="price">Total <strong id="price"></strong> <span class="muted">(10.00 × <span data-key="PRICE_FACTOR"></span>)</span></p>
+      <button class="checkout" data-key="CHECKOUT_BUTTON" type="button"></button>
+    </section>
+
+    <section class="card">
+      <h2>Help</h2>
+      <p>Write to <a data-key="SUPPORT_EMAIL"></a></p>
+      <p><a data-key="TERMS_URL" target="_blank" rel="noopener">Terms of service</a></p>
+    </section>
+
+    <section class="card controls">
+      <h2>Try it</h2>
+      <div class="control-row">
+        <label>Language <select id="language"></select></label>
+        <label>Appearance
+          <select id="appearance">
+            <option value="auto">auto</option>
+            <option value="light">light</option>
+            <option value="dark">dark</option>
+          </select>
+        </label>
+      </div>
+      <div class="control-row">
+        <button id="refresh" class="secondary" type="button">Refresh</button>
+        <span id="status" class="muted"></span>
+      </div>
+      <p class="muted small">Server: <span id="server">none</span></p>
+      <p class="muted small">Install id: <span id="install-id">–</span></p>
+      <p class="muted small">Country: <span id="country">–</span></p>
+    </section>
+
+    <section class="card">
+      <h2>Theme values</h2>
+      <dl class="values">
+        <dt>PRIMARY</dt><dd><i class="swatch" data-swatch="PRIMARY"></i><span data-key="PRIMARY"></span></dd>
+        <dt>CARD_BACKGROUND</dt><dd><i class="swatch" data-swatch="CARD_BACKGROUND"></i><span data-key="CARD_BACKGROUND"></span></dd>
+        <dt>CARD_PADDING</dt><dd data-key="CARD_PADDING"></dd>
+        <dt>BANNER_WIDTH</dt><dd data-key="BANNER_WIDTH"></dd>
+        <dt>BANNER_SCALE</dt><dd data-key="BANNER_SCALE"></dd>
+        <dt>CHECKOUT_STYLE</dt><dd data-key="CHECKOUT_STYLE"></dd>
+        <dt>OLD_PROMO <span class="muted">(deprecated)</span></dt><dd data-key="OLD_PROMO"></dd>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>

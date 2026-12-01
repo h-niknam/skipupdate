@@ -1,0 +1,167 @@
+/* The page's own colors follow the appearance; the cards use the SkipUpdate CSS variables
+   that SU.applyCSSVariables() sets (--su-card-background, --su-card-padding). */
+:root {
+  --page: #ffffff;
+  --text: #14161a;
+  --muted: #5c6370;
+  --line: #dfe3ea;
+  --frame: #eef0f4;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --page: #0f1115;
+  --text: #e8eaf0;
+  --muted: #9aa1ad;
+  --line: #2c313b;
+  --frame: #1a1d24;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; } /* keep `hidden` working on elements that set display */
+
+body {
+  margin: 0;
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--page);
+  color: var(--text);
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 12px 16px;
+  background: var(--page);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand { font-size: 18px; font-weight: 700; }
+.meta { color: var(--muted); font-size: 13px; }
+
+main {
+  display: grid;
+  gap: 16px;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.notice {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.hero h1 { margin: 8px 0 4px; font-size: 28px; line-height: 1.2; }
+.welcome { margin: 0; color: var(--muted); }
+
+/* The banner's width and object-fit come from SUSize.BANNER_WIDTH and SUScale.BANNER_SCALE. */
+.banner-frame {
+  display: flex;
+  justify-content: center;
+  height: 140px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--frame);
+}
+.banner-frame img { display: block; height: 100%; }
+
+.promo { margin: 0; font-weight: 600; }
+
+.card {
+  padding: var(--su-card-padding, 16px);
+  border-radius: 14px;
+  background: var(--su-card-background, var(--frame));
+}
+.card h2 { margin: 0 0 8px; font-size: 17px; }
+.card p { margin: 6px 0; }
+
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.card-head h2 { margin: 0; }
+
+.badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #1f9d55;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cart-row { display: flex; align-items: center; gap: 12px; margin: 10px 0 6px; }
+.count { min-width: 7.5em; text-align: center; font-weight: 600; }
+
+.round {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--page);
+  color: var(--text);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.round:disabled { opacity: 0.4; cursor: default; }
+
+.muted { color: var(--muted); }
+.small { font-size: 13px; overflow-wrap: anywhere; } /* long server URLs and install ids wrap on phones */
+.price strong { font-size: 18px; }
+
+/* SUEnum.CHECKOUT_STYLE picks the look; SUColor.PRIMARY is set inline as the background. */
+.checkout { margin-top: 12px; border: 0; color: #fff; font: inherit; cursor: pointer; }
+.checkout--classic { width: 100%; padding: 12px 20px; border-radius: 10px; font-weight: 600; }
+.checkout--compact { padding: 6px 14px; border-radius: 6px; font-size: 14px; }
+.checkout--bold {
+  width: 100%;
+  padding: 16px 24px;
+  border-radius: 999px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.2);
+}
+
+a { color: inherit; }
+
+.control-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 8px 0; }
+.controls label { display: inline-flex; align-items: center; gap: 8px; }
+
+select,
+.secondary {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--page);
+  color: var(--text);
+  font: inherit;
+}
+.secondary { cursor: pointer; }
+.secondary:disabled { opacity: 0.6; cursor: default; }
+
+.values { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; font-size: 14px; }
+.values dt { font-family: var(--mono); font-size: 13px; }
+.values dd { display: flex; align-items: center; gap: 8px; margin: 0; font-family: var(--mono); font-size: 13px; overflow-wrap: anywhere; }
+
+.swatch {
+  display: inline-block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+code { font-family: var(--mono); font-size: 0.9em; overflow-wrap: anywhere; }

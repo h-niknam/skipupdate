@@ -1,0 +1,61 @@
+{
+  "name": "skipupdate-react-native",
+  "version": "0.2.0",
+  "description": "SkipUpdate React Native SDK: change texts, colors, sizes, images, flags and numbers from the SkipUpdate panel without an app update. Works with Expo and bare React Native.",
+  "license": "MIT",
+  "author": "The SkipUpdate authors",
+  "homepage": "https://skipupdate.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/h-niknam/skipupdate.git",
+    "directory": "sdk-react-native"
+  },
+  "bugs": "https://github.com/h-niknam/skipupdate/issues",
+  "keywords": [
+    "remote-config",
+    "feature-flags",
+    "translations",
+    "localization",
+    "ota",
+    "skipupdate",
+    "react-native",
+    "expo",
+    "metro-plugin"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "react-native": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./metro": {
+      "types": "./metro/index.d.cts",
+      "default": "./metro/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "metro"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-cli.mjs",
+    "test:types": "tsc -p test/tsconfig.generated.json",
+    "test": "npm run build && npm run test:types && node --test \"test/*.test.mjs\"",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-native": ">=0.72"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

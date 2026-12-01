@@ -1,0 +1,66 @@
+name = "skipupdate"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+# The panel is plain files, served by this same Worker. /api and /v1 go to the code.
+[assets]
+directory = "../panel"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "skipupdate"
+database_id = "local-only"          # replace with the id from `npx wrangler d1 create skipupdate`
+migrations_dir = "migrations"
+
+# Uploaded images. Asset ids are content hashes, so files never change.
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "skipupdate-files"
+
+# Secret (set with `npx wrangler secret put SECRET`, or in .dev.vars for local runs):
+#   SECRET  signs sign-in cookies and peppers password hashes. Changing it signs everyone out.
+
+# The Shop sample's images, which the demo server copies into every new demo (src/demo.ts).
+[[rules]]
+type = "Data"
+globs = ["**/*.png"]
+fallthrough = true
+
+# ---------- the demo server (SPEC.md section 13) ----------
+# Anyone can sign up with a username and a password, and gets a private workspace with the Shop sample, small limits,
+# and everything deleted after a week. Normal installs never use this.
+#   local:  npm run dev:demo      (http://localhost:8789, its own local data in .wrangler/demo, so it can run next to npm run dev)
+#   online: npm run deploy:demo   at https://skipupdate.com (the steps are in README.md, "The demo at skipupdate.com")
+[env.demo]
+name = "skipupdate-demo"
+# The domain must be a zone in this Cloudflare account. The deploy makes its DNS record and certificate.
+routes = [{ pattern = "skipupdate.com", custom_domain = true }]
+workers_dev = false                   # one address only: no skipupdate-demo.<account>.workers.dev
+# No files bucket (R2), so nothing on the demo can be billed: it takes no uploads, and the Shop sample's three images
+# are part of the Worker (src/files.ts). Workers and D1 on the free plan stop at their limits instead of charging.
+# Wrangler warns that FILES is only at the top level: that's on purpose.
+r2_buckets = []
+triggers = { crons = ["17 * * * *"] } # hourly: delete demos whose week is over, and the oldest when the server gets full
+
+[env.demo.vars]
+DEMO = "1"
+# The Turnstile widget's site key (Cloudflare dashboard → Turnstile). Empty: sign-up skips the bot check (local runs).
+TURNSTILE_SITE_KEY = ""
+MAX_DEMOS = "500"
+# The hourly job deletes the oldest demos when the database passes 80% of this many MB (the free plan allows 500).
+DEMO_DB_MB = "500"
+
+[[env.demo.d1_databases]]
+binding = "DB"
+database_name = "skipupdate-demo"
+database_id = "86d9174c-5c6e-416d-92ec-eb59c2f8523c" # made 2026-12-01 with `npx wrangler d1 create skipupdate-demo`
+preview_database_id = "local-only-demo"              # local runs (npm run dev:demo) keep their own data in .wrangler/demo
+# (wrangler deploy's summary prints the preview name; the deployed Worker uses database_id.)
+migrations_dir = "migrations"
+
+# At most 60 requests a minute per app key, secret key and AI key (and per IP address for images).
+[[env.demo.ratelimits]]
+name = "KEY_LIMIT"
+namespace_id = "1001"
+simple = { limit = 60, period = 60 }

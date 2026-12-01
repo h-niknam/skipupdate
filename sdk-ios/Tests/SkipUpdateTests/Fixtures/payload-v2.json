@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "app": "Shop",
+  "environment": "test",
+  "release": 2,
+  "publishedAt": "2026-11-28T11:00:00Z",
+  "languages": [
+    "en",
+    "de",
+    "ru"
+  ],
+  "defaultLanguage": "en",
+  "keys": {
+    "BANNER_SCALE": {
+      "type": "scale",
+      "value": "fit"
+    },
+    "BANNER_WIDTH": {
+      "type": "size",
+      "value": "fill"
+    },
+    "CARD_BACKGROUND": {
+      "type": "color",
+      "value": {
+        "light": "#F2F4F8",
+        "dark": "#1C1F26"
+      }
+    },
+    "CARD_PADDING": {
+      "type": "size",
+      "value": 24
+    },
+    "CART_COUNT": {
+      "type": "text",
+      "plural": true,
+      "value": {
+        "en": {
+          "one": "{count} item",
+          "other": "{count} items"
+        },
+        "de": {
+          "one": "{count} Artikel",
+          "other": "{count} Artikel"
+        },
+        "ru": {
+          "one": "{count} товар",
+          "few": "{count} товара",
+          "many": "{count} товаров",
+          "other": "{count} товара"
+        }
+      }
+    },
+    "CHECKOUT_BUTTON": {
+      "type": "text",
+      "value": {
+        "en": "Checkout",
+        "de": "Zur Kasse",
+        "ru": "Оформить заказ"
+      }
+    },
+    "CHECKOUT_STYLE": {
+      "type": "enum",
+      "options": [
+        "classic",
+        "compact",
+        "bold"
+      ],
+      "value": "bold"
+    },
+    "HOME_BANNER": {
+      "type": "image",
+      "value": {
+        "light": "c04965ceb96cfdb1ad54f6f2432d3a0ec79c7dc3ec077ed6db1178b1a9e2d0d0.png"
+      }
+    },
+    "HOME_TITLE": {
+      "type": "text",
+      "value": {
+        "en": "Welcome back",
+        "de": "Willkommen zurück",
+        "ru": "С возвращением"
+      }
+    },
+    "MAX_ITEMS": {
+      "type": "int",
+      "value": 9
+    },
+    "NEW_CHECKOUT": {
+      "type": "bool",
+      "value": true
+    },
+    "OLD_PROMO": {
+      "type": "string",
+      "deprecated": true,
+      "value": "Old promo"
+    },
+    "PRICE_FACTOR": {
+      "type": "float",
+      "value": 0.8
+    },
+    "PRIMARY": {
+      "type": "color",
+      "value": {
+        "light": "#E4572E",
+        "dark": "#FF8A65"
+      }
+    },
+    "PROMO_TEXT": {
+      "type": "text",
+      "apply": "next_launch",
+      "value": {
+        "en": "Sale ends Sunday",
+        "de": "Sale endet Sonntag",
+        "ru": "Распродажа до воскресенья"
+      }
+    },
+    "SUPPORT_EMAIL": {
+      "type": "string",
+      "value": "help@example.com"
+    },
+    "TERMS_URL": {
+      "type": "url",
+      "value": "https://example.com/terms"
+    },
+    "WELCOME": {
+      "type": "text",
+      "value": {
+        "en": "Hi {name}!",
+        "de": "Hallo {name}!",
+        "ru": "Привет, {name}!"
+      }
+    }
+  }
+}

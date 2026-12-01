@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application>
+        <!-- Starts SkipUpdate when the app starts, with the key the SkipUpdate Gradle plugin puts in the manifest.
+             Without the plugin there's no key, and it does nothing (AutoStart.kt). -->
+        <provider
+            android:name="com.skipupdate.SkipUpdateInitProvider"
+            android:authorities="${applicationId}.skipupdate"
+            android:exported="false" />
+    </application>
+</manifest>

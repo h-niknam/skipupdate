@@ -1,0 +1,68 @@
+{
+  "name": "skipupdate",
+  "version": "0.2.0",
+  "description": "SkipUpdate web SDK: change texts, colors, sizes, images, flags and numbers from the SkipUpdate panel without an app update.",
+  "license": "MIT",
+  "author": "The SkipUpdate authors",
+  "homepage": "https://skipupdate.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/h-niknam/skipupdate.git",
+    "directory": "sdk-web"
+  },
+  "bugs": "https://github.com/h-niknam/skipupdate/issues",
+  "keywords": [
+    "remote-config",
+    "feature-flags",
+    "translations",
+    "localization",
+    "ota",
+    "skipupdate",
+    "cli",
+    "vite-plugin"
+  ],
+  "type": "module",
+  "main": "./dist/skipupdate.js",
+  "types": "./dist/skipupdate.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/skipupdate.d.ts",
+      "default": "./dist/skipupdate.js"
+    },
+    "./vite": {
+      "types": "./vite.d.ts",
+      "default": "./vite.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "vite.mjs",
+    "vite.d.ts"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-cli.mjs",
+    "test:types": "tsc -p test/tsconfig.generated.json",
+    "test": "npm run build && npm run test:types && node --test \"test/*.test.mjs\"",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "bin": {
+    "skipupdate": "bin/skipupdate.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "peerDependencies": {
+    "vite": ">=5"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    }
+  }
+}
