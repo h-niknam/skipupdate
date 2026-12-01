@@ -1,0 +1,50 @@
+# Never upload: secrets and this computer's settings
+backend/data/
+.claude/
+**/.dev.vars
+**/local.properties
+.env
+.env.*
+*.keystore
+*.jks
+*.p12
+*.pem
+*.gpg
+
+# Installs and build output
+node_modules/
+dist/
+build/
+# …but not the build files' spec: its fixtures and golden files (SPEC.md section 14)
+!spec/fixtures/build/
+!spec/generated/build/
+.gradle/
+.kotlin/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.expo/
+.wrangler/
+*.tsbuildinfo
+*.log
+
+# A library doesn't pin its dependencies (the sample apps do)
+sdk-flutter/pubspec.lock
+
+# Copies made by scripts: backend/scripts/copy-files.mjs (npm run dev, deploy), and the CLI copied into sdk-web and
+# sdk-react-native by their npm run build
+panel/cli/
+panel/preview/
+sdk-web/bin/
+sdk-react-native/metro/cli/
+
+# Computers and editors
+.DS_Store
+.idea/
+*.iml
+.vscode/

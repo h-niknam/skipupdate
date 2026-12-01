@@ -1,0 +1,27 @@
+{
+  "name": "skipupdate-backend",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "predev": "node scripts/copy-files.mjs",
+    "dev": "wrangler d1 migrations apply DB --local && wrangler dev --port 8788",
+    "predev:demo": "node scripts/copy-files.mjs",
+    "dev:demo": "wrangler d1 migrations apply DB --local --env demo --persist-to .wrangler/demo && wrangler dev --env demo --port 8789 --local-upstream localhost:8789 --test-scheduled --persist-to .wrangler/demo",
+    "prestart": "node scripts/copy-files.mjs",
+    "start": "node --disable-warning=ExperimentalWarning node/server.mjs",
+    "test": "node --test test/*.test.ts",
+    "smoke": "node test/smoke.ts",
+    "check": "tsc --noEmit",
+    "predeploy": "node scripts/copy-files.mjs",
+    "deploy": "wrangler d1 migrations apply DB --remote && wrangler deploy",
+    "predeploy:demo": "node scripts/copy-files.mjs",
+    "deploy:demo": "wrangler d1 migrations apply DB --remote --env demo && wrangler deploy --env demo",
+    "reset-local": "rm -rf .wrangler/state/v3/d1 .wrangler/state/v3/r2 && wrangler d1 migrations apply DB --local"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261123.1",
+    "typescript": "^5.9.0",
+    "wrangler": "^4.168.0"
+  }
+}

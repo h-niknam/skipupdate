@@ -1,0 +1,10 @@
+# Never in the image: secrets, local data and installs (the Dockerfile copies only what the server needs).
+**/.dev.vars*
+**/.env*
+**/.wrangler
+**/node_modules
+backend/data
+panel/cli
+panel/preview
+.git
+.claude

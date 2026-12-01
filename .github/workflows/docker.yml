@@ -1,0 +1,85 @@
+# The Linux server (backend/node, the Dockerfile): on each push and pull request, the end-to-end tests run against
+# `npm start` on Node.js and against the Docker image. From main, the image is then published to
+# ghcr.io/h-niknam/skipupdate as `latest` (and as the version, like 0.2.0, from a version tag), for amd64 and arm64.
+name: Docker
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Linux server
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Node.js (npm start)
+        run: |
+          cd backend
+          DATA_DIR="$RUNNER_TEMP/node-data" PORT=8788 npm start > "$RUNNER_TEMP/node.log" 2>&1 &
+          for i in $(seq 1 30); do curl -fs http://localhost:8788/api/session > /dev/null && break; sleep 1; done
+          node test/smoke.ts http://localhost:8788
+          node test/targeting.ts check http://localhost:8788
+          node test/serverapi.ts http://localhost:8788
+          node test/mcp.ts http://localhost:8788
+      - name: The server's log
+        if: failure()
+        run: cat "$RUNNER_TEMP/node.log"
+
+      - name: Docker image
+        run: |
+          docker build -t skipupdate:test .
+          docker run -d --name skipupdate -p 8790:8788 -v skipupdate-test:/data skipupdate:test
+          for i in $(seq 1 30); do curl -fs http://localhost:8790/api/session > /dev/null && break; sleep 1; done
+          node backend/test/smoke.ts http://localhost:8790
+          # The data is in the volume: after a restart (and in a new container) it's all still there.
+          docker rm -f skipupdate
+          docker run -d --name skipupdate -p 8790:8788 -v skipupdate-test:/data skipupdate:test
+          for i in $(seq 1 30); do curl -fs http://localhost:8790/api/session > /dev/null && break; sleep 1; done
+          curl -fs http://localhost:8790/api/session | grep -q '"setupNeeded":false'
+          curl -fs http://localhost:8790/cli/skipupdate.mjs > /dev/null
+      - name: The container's log
+        if: failure()
+        run: docker logs skipupdate
+
+  publish:
+    name: Publish the image
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}

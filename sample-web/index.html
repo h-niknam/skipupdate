@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop · SkipUpdate sample</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- The generated su.js imports the bare specifier "skipupdate": point it at the SDK build. -->
+  <script type="importmap">
+    { "imports": { "skipupdate": "../sdk-web/dist/skipupdate.js" } }
+  </script>
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <!-- Every word on the page comes from SkipUpdate, so switching the language changes all of it. -->
+  <div class="app">
+    <header class="bar">
+      <span class="brand"><i class="logo" aria-hidden="true"></i>Shop</span>
+      <nav class="languages" id="languages" aria-label="Language"></nav>
+    </header>
+
+    <div class="column">
+      <img class="banner" data-key="HOME_BANNER" alt="" hidden>
+      <h1 data-key="HOME_TITLE"></h1>
+      <section class="card">
+        <label class="field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+          <input id="name" value="Sam" autocomplete="off" spellcheck="false" aria-label="Name">
+        </label>
+        <p class="welcome" data-key="WELCOME"></p>
+      </section>
+    </div>
+
+    <div class="column">
+      <section class="card cart">
+        <div class="row">
+          <span class="count" data-key="CART_COUNT" aria-live="polite"></span>
+          <span class="stepper">
+            <button id="minus" type="button" aria-label="Remove one">−</button>
+            <button id="plus" type="button" aria-label="Add one">+</button>
+          </span>
+        </div>
+        <div class="dots" data-key="MAX_ITEMS" aria-hidden="true"></div>
+        <p class="price"><s id="was" hidden></s> <strong id="total"></strong></p>
+        <button class="checkout" type="button">
+          <svg class="bolt" data-key="NEW_CHECKOUT" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+          <span data-key="CHECKOUT_BUTTON"></span>
+        </button>
+      </section>
+      <footer class="links">
+        <a data-key="SUPPORT_EMAIL"></a>
+        <a data-key="TERMS_URL" target="_blank" rel="noopener"></a>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

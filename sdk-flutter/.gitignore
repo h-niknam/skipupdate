@@ -1,0 +1,4 @@
+# Build output and the package resolution. A library package does not commit pubspec.lock.
+.dart_tool/
+build/
+pubspec.lock

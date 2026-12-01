@@ -1,0 +1,19 @@
+{
+  "about": "Keys made by AI tools that aren't published yet, so code can use them now. The SkipUpdate MCP server keeps this file up to date: commit it, don't edit it.",
+  "defaultLanguage": "en",
+  "keys": {
+    "CHECKOUT_THANKS": {
+      "type": "text",
+      "value": {
+        "en": "Thanks, {name}!"
+      },
+      "description": "Shown after paying"
+    },
+    "HOME_TITLE": {
+      "type": "text",
+      "value": {
+        "en": "Ignored: Test has it"
+      }
+    }
+  }
+}
